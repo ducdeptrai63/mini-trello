@@ -1,3 +1,13 @@
 spring:
   application:
     name: mini-trello
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/minitrello
+    username: minitrello
+    password: minitrello
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
