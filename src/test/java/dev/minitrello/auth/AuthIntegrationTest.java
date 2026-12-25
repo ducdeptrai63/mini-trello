@@ -136,4 +136,27 @@ class AuthIntegrationTest {
         .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_PROBLEM_JSON))
         .andExpect(jsonPath("$.status").value(400));
   }
+
+  @Test
+  void signupWithPasswordExceedingBcryptByteLimitReturns400ProblemDetails() throws Exception {
+
+    String password = "ế".repeat(30);
+
+    mockMvc
+        .perform(
+            post(SIGNUP_URL)
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(
+                    """
+                    {
+                      "email": "user@example.com",
+                      "password": "%s",
+                      "displayName": "John Doe"
+                    }
+                    """
+                        .formatted(password)))
+        .andExpect(status().isBadRequest())
+        .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_PROBLEM_JSON))
+        .andExpect(jsonPath("$.status").value(400));
+  }
 }
