@@ -15,3 +15,7 @@ spring:
   mvc:
     problemdetails:
       enabled: true
+
+app:
+  jwt:
+    secret: ${JWT_SECRET}

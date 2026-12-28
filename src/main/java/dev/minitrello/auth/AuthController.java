@@ -18,4 +18,9 @@ public class AuthController {
   public UserResponse signup(@Valid @RequestBody SignupRequest request) {
     return authService.signup(request);
   }
+
+  @PostMapping("/login")
+  public LoginResponse login(@Valid @RequestBody LoginRequest request) {
+    return authService.login(request);
+  }
 }
